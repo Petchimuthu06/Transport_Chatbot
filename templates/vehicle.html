@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ vehicle }} Services</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-truck-fast"></i>
+
+        <h2>{{ vehicle }} Customer Support</h2>
+
+    </div>
+
+    <div>
+
+        <a href="/" class="home-btn">
+
+            <i class="fa-solid fa-house"></i>
+
+            Home
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ================= TITLE ================= -->
+
+<section class="hero">
+
+    <h1>{{ vehicle }}</h1>
+
+    <p>
+
+        Please choose the service you need.
+
+    </p>
+
+</section>
+
+
+<!-- ================= CATEGORY CARDS ================= -->
+
+<div class="category-container">
+
+
+    <!-- Booking -->
+
+    <div class="category-card">
+
+        <i class="fa-solid fa-calendar-check category-icon"></i>
+
+        <h2>Booking</h2>
+
+        <p>
+
+            Booking related questions
+
+        </p>
+
+        <a href="/faq/{{ vehicle }}/Booking">
+
+            <button>
+
+                View FAQs
+
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- Cancellation -->
+
+    <div class="category-card">
+
+        <i class="fa-solid fa-ban category-icon"></i>
+
+        <h2>Cancellation</h2>
+
+        <p>
+
+            Cancellation related questions
+
+        </p>
+
+        <a href="/faq/{{ vehicle }}/Cancellation">
+
+            <button>
+
+                View FAQs
+
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- Reschedule -->
+
+    <div class="category-card">
+
+        <i class="fa-solid fa-calendar-days category-icon"></i>
+
+        <h2>Reschedule</h2>
+
+        <p>
+
+            Journey rescheduling FAQs
+
+        </p>
+
+        <a href="/faq/{{ vehicle }}/Reschedule">
+
+            <button>
+
+                View FAQs
+
+            </button>
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<!-- ================= POPULAR QUESTIONS ================= -->
+
+<section class="popular-section">
+
+    <h2>
+
+        <i class="fa-solid fa-fire"></i>
+
+        Most Asked Questions
+
+    </h2>
+
+    <ul>
+
+        <li>✔ How can I book a {{ vehicle }}?</li>
+
+        <li>✔ What are the booking charges?</li>
+
+        <li>✔ Can I cancel my booking?</li>
+
+        <li>✔ Can I reschedule my trip?</li>
+
+        <li>✔ What documents are required?</li>
+
+    </ul>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 Transport FAQ Assistance System
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2>
+
+<i class="fa-solid fa-truck-fast"></i>
+
+Transport Admin
+
+</h2>
+
+<a href="/">
+
+<i class="fa-solid fa-house"></i>
+
+Home
+
+</a>
+
+<a href="/logout">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</div>
+
+<!-- Main -->
+
+<div class="main-content">
+
+<h1>
+
+Dashboard
+
+</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total FAQs</h3>
+
+<p>{{ total_faqs }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Truck</h3>
+
+<p>{{ truck }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Lorry</h3>
+
+<p>{{ lorry }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Bus</h3>
+
+<p>{{ bus }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Mini Van</h3>
+
+<p>{{ mini_van }}</p>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>
+
+Customer FAQ Database
+
+</h2>
+
+<table>
+
+<tr>
+
+<th>Vehicle</th>
+
+<th>Category</th>
+
+<th>Question</th>
+
+<th>Answer</th>
+
+</tr>
+
+{% for faq in faqs %}
+
+<tr>
+
+<td>{{ faq.vehicle }}</td>
+
+<td>{{ faq.category }}</td>
+
+<td>{{ faq.question }}</td>
+
+<td>{{ faq.answer }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

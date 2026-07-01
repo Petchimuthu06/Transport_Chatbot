@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transport FAQ Assistance System</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-truck-fast"></i>
+
+            <h2>Transport FAQ Assistance System</h2>
+
+        </div>
+
+        <div>
+
+            <a href="/login" class="admin-btn">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                Admin Login
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <h1>Welcome to Transport Customer Support</h1>
+
+        <p>
+
+            Select your vehicle below to view booking,
+            cancellation and rescheduling FAQs.
+
+        </p>
+
+    </section>
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="vehicleSearch"
+            placeholder="Search Vehicle..."
+            onkeyup="searchVehicle()">
+
+    </div>
+
+
+    <!-- ================= VEHICLES ================= -->
+
+    <div class="vehicle-container" id="vehicleContainer">
+
+        {% for vehicle in vehicles %}
+
+        <div class="vehicle-card">
+
+            {% if vehicle.name == "Truck" %}
+
+            <i class="fa-solid fa-truck-moving vehicle-icon"></i>
+
+            {% elif vehicle.name == "Lorry" %}
+
+            <i class="fa-solid fa-truck-ramp-box vehicle-icon"></i>
+
+            {% elif vehicle.name == "Bus" %}
+
+            <i class="fa-solid fa-bus vehicle-icon"></i>
+
+            {% elif vehicle.name == "Mini Van" %}
+
+            <i class="fa-solid fa-van-shuttle vehicle-icon"></i>
+
+            {% endif %}
+
+            <h2>{{ vehicle.name }}</h2>
+
+            <p>
+
+                Click below to access customer support FAQs.
+
+            </p>
+
+            <a href="/vehicle/{{ vehicle.name }}">
+
+                <button>
+
+                    Select Vehicle
+
+                </button>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Transport FAQ Assistance System
+
+    </footer>
+
+
+
+<script>
+
+function searchVehicle(){
+
+    let input=document.getElementById("vehicleSearch").value.toLowerCase();
+
+    let cards=document.getElementsByClassName("vehicle-card");
+
+    for(let i=0;i<cards.length;i++){
+
+        let title=cards[i].getElementsByTagName("h2")[0];
+
+        if(title.innerHTML.toLowerCase().indexOf(input)>-1){
+
+            cards[i].style.display="block";
+
+        }
+
+        else{
+
+            cards[i].style.display="none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
